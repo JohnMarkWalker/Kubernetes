@@ -1,0 +1,12 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: test-secret-reader-binding
+subjects:
+- kind: User
+  name: testk8 # "name" is case sensitive
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole # this must be Role or ClusterRole
+  name: test-secret-reader-clusterrole # this must match the name of the ClusterRole you wish to bind to
+  apiGroup: rbac.authorization.k8s.io

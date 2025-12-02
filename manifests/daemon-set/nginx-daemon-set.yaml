@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: monitoring-agent
+spec:
+  selector:
+    matchLabels:
+      app: monitor-my-node
+  template:
+    metadata:
+      labels:
+        app: monitor-my-node
+    spec:
+      containers:
+      - name: agent-container
+        image: nginx:latest
+      nodeSelector: 
+        monitor: active
